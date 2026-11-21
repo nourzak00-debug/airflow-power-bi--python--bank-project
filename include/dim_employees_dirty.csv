@@ -1,0 +1,351 @@
+employee_id,full_name,role,branch_id,salary,hire_date
+EMP-1000,Mariam  Ali,Senior Credit Risk Analyst,BR-121,"$8,500",2023-06-01
+EMP-1001,Kareem Gad,nan,BR-123,"$12,000",2022/03/23
+EMP-1002,Nour Khaled,Risk Specialist,BR-124,35000,2023-06-01
+EMP-1003,Ali Mahmoud,Branch Manager,BR-106,n/a,2020-01-15
+EMP-1004,Mohamed El-Sayed,Credit Analyst,BR-119,"$12,000",2022/03/23
+EMP-1005,Omar El-Sayed,Risk Specialist,BR-105,nan,2020-01-15
+EMP-1006,Mohamed Ibrahim,Loan Officer,BR-120,n/a,N/A
+EMP-1007,Kareem Hassan,Credit Analyst,BR-123,-5000,16/05/2021
+EMP-1008,Omar Ali,Risk Specialist,BR-100,nan,2023-06-01
+EMP-1009,Ali Ali,Credit Analyst,BR-116,n/a,16/05/2021
+EMP-1010,Kareem  Said,Branch Manager,BR-110,35000,2020-01-15
+EMP-1011,Sara Mustafa,Loan Officer,BR-121,"EGP 25,000",2023-06-01
+EMP-1012,Nour Hassan,Branch Manager,BR-117,nan,16/05/2021
+EMP-1013,Ali Zaki,nan,BR-120,"$8,500",2022/03/23
+EMP-1014,Mariam Ibrahim,Loan Officer,BR-116,"$8,500",2019-Jan-10
+EMP-1015,Youssef Zaki,loan officer,BR-106,35000,2020-01-15
+EMP-1016,Sara Gad,Risk Specialist,BR-116,n/a,16/05/2021
+EMP-1017,Fatma Gad,Loan Officer,BR-119,"$12,000",2020-01-15
+EMP-1018,Ali Zaki,nan,BR-108,n/a,2020-01-15
+EMP-1019,Fatma Zaki,nan,BR-116,35000,2023-06-01
+EMP-1020,Omar  Adel,Branch Manager,BR-119,"$8,500",2023-06-01
+EMP-1021,Sara Hassan,Credit Analyst,BR-121,n/a,2019-Jan-10
+EMP-1022,Nour Zaki,Loan Officer,BR-121,"$8,500",2022/03/23
+EMP-1023,Mariam El-Sayed,Risk Specialist,BR-107,nan,2020-01-15
+EMP-1024,Eman Mustafa,Loan Officer,BR-116,"$12,000",16/05/2021
+EMP-1025,Mariam Mustafa,Senior Credit Risk Analyst,BR-106,nan,N/A
+EMP-1026,Kareem Mohamed,Credit Analyst,BR-100,"$8,500",2020-01-15
+EMP-1027,Mariam Khaled,Risk Specialist,BR-112,"$8,500",2020-01-15
+EMP-1028,Tarek Gad,Risk Specialist,BR-122,"EGP 25,000",2019-Jan-10
+EMP-1029,Huda Ali,loan officer,BR-118,"EGP 25,000",2022/03/23
+EMP-1030,Eman  Said,Branch Manager,BR-123,nan,N/A
+EMP-1031,Mohamed Ali,loan officer,BR-118,-5000,2023-06-01
+EMP-1032,Youssef Ali,Risk Specialist,BR-116,nan,2023-06-01
+EMP-1033,Ahmed Khaled,Credit Analyst,BR-112,"EGP 25,000",16/05/2021
+EMP-1034,Nour Said,Loan Officer,BR-115,"$8,500",N/A
+EMP-1035,Sara Adel,Loan Officer,BR-107,35000,2023-06-01
+EMP-1036,Huda Hassan,Credit Analyst,BR-118,nan,16/05/2021
+EMP-1037,Nour Mahmoud,Risk Specialist,BR-117,"$8,500",2022/03/23
+EMP-1038,Sara Hassan,nan,BR-100,35000,16/05/2021
+EMP-1039,Youssef Ali,Loan Officer,BR-113,35000,2023-06-01
+EMP-1040,Mona  Ali,nan,BR-118,"EGP 25,000",2019-Jan-10
+EMP-1041,Mona Said,Loan Officer,BR-114,nan,2019-Jan-10
+EMP-1042,Fatma Said,Loan Officer,BR-117,n/a,2019-Jan-10
+EMP-1043,Nour Gad,Branch Manager,BR-101,"$12,000",2023-06-01
+EMP-1044,Mona Adel,Branch Manager,BR-121,"EGP 25,000",2019-Jan-10
+EMP-1045,Tarek Gad,Senior Credit Risk Analyst,BR-116,"EGP 25,000",N/A
+EMP-1046,Eman Khaled,loan officer,BR-117,n/a,2022/03/23
+EMP-1047,Sara Zaki,Credit Analyst,BR-105,"$12,000",16/05/2021
+EMP-1048,Fatma Hassan,Credit Analyst,BR-118,"$8,500",16/05/2021
+EMP-1049,Mariam Said,Credit Analyst,BR-103,-5000,2023-06-01
+EMP-1050,Sara  Zakaria,Senior Credit Risk Analyst,BR-100,nan,2019-Jan-10
+EMP-1051,Fatma Khaled,Branch Manager,BR-107,-5000,2019-Jan-10
+EMP-1052,Youssef El-Sayed,Risk Specialist,BR-122,"$8,500",2020-01-15
+EMP-1053,Nour Adel,nan,BR-106,"EGP 25,000",2022/03/23
+EMP-1054,Youssef Ali,nan,BR-102,"$12,000",N/A
+EMP-1055,Eman Gad,Risk Specialist,BR-109,"EGP 25,000",16/05/2021
+EMP-1056,Eman Khaled,Senior Credit Risk Analyst,BR-109,35000,2020-01-15
+EMP-1057,Huda Ali,Risk Specialist,BR-118,"EGP 25,000",2020-01-15
+EMP-1058,Youssef Hassan,Credit Analyst,BR-113,"EGP 25,000",2023-06-01
+EMP-1059,Kareem Said,loan officer,BR-101,"$8,500",16/05/2021
+EMP-1060,Mariam  Ali,Loan Officer,BR-100,"$8,500",2023-06-01
+EMP-1061,Ali Mahmoud,nan,BR-122,"$8,500",N/A
+EMP-1062,Youssef Ali,Branch Manager,BR-122,-5000,2020-01-15
+EMP-1063,Huda Adel,Branch Manager,BR-117,35000,2020-01-15
+EMP-1064,Omar Khaled,Senior Credit Risk Analyst,BR-106,"$8,500",2022/03/23
+EMP-1065,Tarek Ibrahim,Branch Manager,BR-107,"$12,000",N/A
+EMP-1066,Sara Ali,Credit Analyst,BR-100,-5000,2020-01-15
+EMP-1067,Eman Hassan,nan,BR-124,n/a,N/A
+EMP-1068,Omar Mohamed,Risk Specialist,BR-122,"$12,000",16/05/2021
+EMP-1069,Huda Zakaria,Credit Analyst,BR-102,nan,2019-Jan-10
+EMP-1070,Fatma  Ahmed,Senior Credit Risk Analyst,BR-123,nan,2020-01-15
+EMP-1071,Ali Ali,Credit Analyst,BR-122,"$12,000",2022/03/23
+EMP-1072,Mariam Zaki,Risk Specialist,BR-107,"$8,500",16/05/2021
+EMP-1073,Mariam Ahmed,loan officer,BR-121,n/a,N/A
+EMP-1074,Mariam Hassan,Senior Credit Risk Analyst,BR-124,n/a,2023-06-01
+EMP-1075,Tarek El-Sayed,loan officer,BR-114,-5000,16/05/2021
+EMP-1076,Ali Gad,Loan Officer,BR-104,n/a,2020-01-15
+EMP-1077,Tarek El-Sayed,loan officer,BR-102,nan,N/A
+EMP-1078,Eman Mohamed,Loan Officer,BR-118,35000,2019-Jan-10
+EMP-1079,Tarek Ali,Loan Officer,BR-100,"$8,500",16/05/2021
+EMP-1080,Ahmed  Zaki,loan officer,BR-114,n/a,2020-01-15
+EMP-1081,Ali Ibrahim,Senior Credit Risk Analyst,BR-107,-5000,2022/03/23
+EMP-1082,Kareem Mohamed,Risk Specialist,BR-101,nan,2023-06-01
+EMP-1083,Ali Ali,Credit Analyst,BR-102,35000,N/A
+EMP-1084,Huda Mustafa,Credit Analyst,BR-123,"EGP 25,000",16/05/2021
+EMP-1085,Ahmed Ahmed,Risk Specialist,BR-113,"EGP 25,000",16/05/2021
+EMP-1086,Mariam Mohamed,nan,BR-123,35000,2019-Jan-10
+EMP-1087,Huda Ahmed,nan,BR-113,nan,2019-Jan-10
+EMP-1088,Huda Ali,Loan Officer,BR-110,-5000,2022/03/23
+EMP-1089,Eman El-Sayed,Loan Officer,BR-115,35000,2023-06-01
+EMP-1090,Mahmoud  Ali,Senior Credit Risk Analyst,BR-103,"$8,500",2022/03/23
+EMP-1091,Mohamed Zakaria,Branch Manager,BR-119,"$8,500",2020-01-15
+EMP-1092,Ahmed Mustafa,loan officer,BR-104,"EGP 25,000",2020-01-15
+EMP-1093,Huda Zaki,Loan Officer,BR-121,n/a,2022/03/23
+EMP-1094,Mohamed Ibrahim,Credit Analyst,BR-120,-5000,2023-06-01
+EMP-1095,Mohamed Adel,Senior Credit Risk Analyst,BR-113,"EGP 25,000",2022/03/23
+EMP-1096,Ahmed Ahmed,loan officer,BR-122,n/a,2023-06-01
+EMP-1097,Mahmoud Ibrahim,Senior Credit Risk Analyst,BR-115,n/a,2023-06-01
+EMP-1098,Omar Ahmed,loan officer,BR-117,"$8,500",N/A
+EMP-1099,Fatma Hassan,loan officer,BR-106,nan,2023-06-01
+EMP-1100,Kareem  Mohamed,Risk Specialist,BR-109,"$12,000",2019-Jan-10
+EMP-1101,Fatma Zakaria,Loan Officer,BR-106,nan,2023-06-01
+EMP-1102,Ali El-Sayed,Senior Credit Risk Analyst,BR-100,"$12,000",2023-06-01
+EMP-1103,Mariam Adel,Senior Credit Risk Analyst,BR-122,35000,2023-06-01
+EMP-1104,Kareem Said,Risk Specialist,BR-120,"$8,500",2020-01-15
+EMP-1105,Ali Ahmed,Credit Analyst,BR-118,n/a,2019-Jan-10
+EMP-1106,Huda Ibrahim,Credit Analyst,BR-115,-5000,2019-Jan-10
+EMP-1107,Mariam Zakaria,nan,BR-118,"$12,000",2022/03/23
+EMP-1108,Sara Mahmoud,Loan Officer,BR-103,nan,N/A
+EMP-1109,Ahmed Adel,Loan Officer,BR-117,n/a,2023-06-01
+EMP-1110,Kareem  Mahmoud,Branch Manager,BR-101,"$12,000",16/05/2021
+EMP-1111,Kareem Ali,Risk Specialist,BR-100,"$12,000",N/A
+EMP-1112,Youssef El-Sayed,Credit Analyst,BR-114,"$12,000",N/A
+EMP-1113,Huda Gad,loan officer,BR-104,-5000,2019-Jan-10
+EMP-1114,Omar Gad,Senior Credit Risk Analyst,BR-119,"$8,500",N/A
+EMP-1115,Mohamed Said,Loan Officer,BR-110,-5000,2023-06-01
+EMP-1116,Mariam Hassan,Senior Credit Risk Analyst,BR-109,"EGP 25,000",2023-06-01
+EMP-1117,Huda Ibrahim,Senior Credit Risk Analyst,BR-101,n/a,2020-01-15
+EMP-1118,Mona Ali,Branch Manager,BR-102,"$8,500",2023-06-01
+EMP-1119,Mahmoud Said,Credit Analyst,BR-122,"$8,500",2023-06-01
+EMP-1120,Mohamed  Mohamed,Loan Officer,BR-122,"$8,500",2019-Jan-10
+EMP-1121,Ahmed Mohamed,Senior Credit Risk Analyst,BR-111,nan,2023-06-01
+EMP-1122,Mohamed Ibrahim,Loan Officer,BR-119,"$8,500",2020-01-15
+EMP-1123,Omar Ali,loan officer,BR-104,-5000,16/05/2021
+EMP-1124,Eman Zaki,Branch Manager,BR-104,"$8,500",2019-Jan-10
+EMP-1125,Youssef Hassan,loan officer,BR-105,35000,16/05/2021
+EMP-1126,Mohamed Zakaria,Loan Officer,BR-108,n/a,2019-Jan-10
+EMP-1127,Ahmed Ahmed,nan,BR-101,"$8,500",2022/03/23
+EMP-1128,Omar Ali,Loan Officer,BR-120,n/a,N/A
+EMP-1129,Fatma Gad,Credit Analyst,BR-111,35000,2022/03/23
+EMP-1130,Kareem  Adel,Senior Credit Risk Analyst,BR-102,35000,2023-06-01
+EMP-1131,Eman Zaki,Senior Credit Risk Analyst,BR-119,n/a,16/05/2021
+EMP-1132,Youssef Ahmed,loan officer,BR-121,"$12,000",2023-06-01
+EMP-1133,Kareem Ahmed,Branch Manager,BR-111,"EGP 25,000",N/A
+EMP-1134,Mahmoud Zaki,nan,BR-123,nan,2019-Jan-10
+EMP-1135,Ali Ali,Risk Specialist,BR-116,"$12,000",N/A
+EMP-1136,Eman Mahmoud,Senior Credit Risk Analyst,BR-109,"$12,000",2020-01-15
+EMP-1137,Eman Ahmed,Credit Analyst,BR-123,-5000,N/A
+EMP-1138,Fatma Zaki,loan officer,BR-113,nan,2020-01-15
+EMP-1139,Fatma Ali,loan officer,BR-122,nan,N/A
+EMP-1140,Mariam  Zaki,Risk Specialist,BR-116,"$12,000",2020-01-15
+EMP-1141,Tarek Mustafa,Credit Analyst,BR-117,"$8,500",16/05/2021
+EMP-1142,Mohamed Said,Branch Manager,BR-118,-5000,2023-06-01
+EMP-1143,Eman Khaled,Credit Analyst,BR-116,-5000,2023-06-01
+EMP-1144,Kareem Ali,Branch Manager,BR-113,35000,2022/03/23
+EMP-1145,Ahmed El-Sayed,Credit Analyst,BR-108,nan,2023-06-01
+EMP-1146,Nour Khaled,Credit Analyst,BR-107,"$12,000",2019-Jan-10
+EMP-1147,Tarek Said,Loan Officer,BR-101,35000,N/A
+EMP-1148,Nour Said,loan officer,BR-112,n/a,2022/03/23
+EMP-1149,Youssef Said,Credit Analyst,BR-124,"EGP 25,000",2019-Jan-10
+EMP-1150,Omar  Khaled,Risk Specialist,BR-106,-5000,2019-Jan-10
+EMP-1151,Kareem Ibrahim,Credit Analyst,BR-108,n/a,2020-01-15
+EMP-1152,Kareem Mahmoud,Senior Credit Risk Analyst,BR-121,n/a,2023-06-01
+EMP-1153,Tarek Zaki,loan officer,BR-121,"$8,500",16/05/2021
+EMP-1154,Eman Adel,Senior Credit Risk Analyst,BR-110,"EGP 25,000",16/05/2021
+EMP-1155,Mahmoud Mahmoud,loan officer,BR-113,n/a,2022/03/23
+EMP-1156,Tarek Gad,Senior Credit Risk Analyst,BR-103,n/a,16/05/2021
+EMP-1157,Nour Ali,Credit Analyst,BR-112,"EGP 25,000",N/A
+EMP-1158,Tarek Hassan,Credit Analyst,BR-101,"EGP 25,000",16/05/2021
+EMP-1159,Kareem Ibrahim,Loan Officer,BR-122,n/a,2022/03/23
+EMP-1160,Mahmoud  El-Sayed,Risk Specialist,BR-104,"EGP 25,000",16/05/2021
+EMP-1161,Mohamed Mahmoud,Senior Credit Risk Analyst,BR-110,n/a,N/A
+EMP-1162,Mona Adel,Branch Manager,BR-105,n/a,2020-01-15
+EMP-1163,Mariam Mohamed,Loan Officer,BR-117,"$8,500",2022/03/23
+EMP-1164,Sara Said,Senior Credit Risk Analyst,BR-120,"$12,000",2020-01-15
+EMP-1165,Fatma Ahmed,Senior Credit Risk Analyst,BR-109,n/a,2020-01-15
+EMP-1166,Tarek Gad,Loan Officer,BR-103,35000,2020-01-15
+EMP-1167,Youssef Hassan,Credit Analyst,BR-108,-5000,2019-Jan-10
+EMP-1168,Ali Ali,Senior Credit Risk Analyst,BR-105,nan,2023-06-01
+EMP-1169,Omar El-Sayed,Credit Analyst,BR-101,"$12,000",2019-Jan-10
+EMP-1170,Mona  Ali,Loan Officer,BR-116,"$12,000",2023-06-01
+EMP-1171,Mariam Hassan,Credit Analyst,BR-104,"$12,000",2020-01-15
+EMP-1172,Mariam Said,loan officer,BR-124,"$8,500",2022/03/23
+EMP-1173,Mariam Ahmed,Branch Manager,BR-105,n/a,2023-06-01
+EMP-1174,Mariam Ibrahim,nan,BR-111,"$8,500",N/A
+EMP-1175,Nour Ahmed,Senior Credit Risk Analyst,BR-122,n/a,N/A
+EMP-1176,Youssef Khaled,Risk Specialist,BR-120,"$8,500",16/05/2021
+EMP-1177,Youssef Ahmed,Branch Manager,BR-109,"$8,500",2023-06-01
+EMP-1178,Mahmoud Khaled,nan,BR-121,-5000,2022/03/23
+EMP-1179,Fatma Gad,Credit Analyst,BR-120,35000,2019-Jan-10
+EMP-1180,Kareem  Ibrahim,Senior Credit Risk Analyst,BR-124,"$8,500",2020-01-15
+EMP-1181,Mariam Ali,Credit Analyst,BR-105,-5000,16/05/2021
+EMP-1182,Ali Zakaria,loan officer,BR-107,"EGP 25,000",N/A
+EMP-1183,Kareem Said,Loan Officer,BR-101,35000,2019-Jan-10
+EMP-1184,Youssef Khaled,Senior Credit Risk Analyst,BR-111,"$8,500",2019-Jan-10
+EMP-1185,Ahmed Ali,nan,BR-112,nan,2020-01-15
+EMP-1186,Ahmed Ahmed,nan,BR-124,"$12,000",2023-06-01
+EMP-1187,Ali Ahmed,loan officer,BR-120,"EGP 25,000",N/A
+EMP-1188,Mahmoud Ali,loan officer,BR-106,"EGP 25,000",2022/03/23
+EMP-1189,Youssef Ali,Senior Credit Risk Analyst,BR-109,-5000,2019-Jan-10
+EMP-1190,Ali  Mohamed,Credit Analyst,BR-112,"EGP 25,000",2020-01-15
+EMP-1191,Nour Gad,Risk Specialist,BR-116,35000,2022/03/23
+EMP-1192,Tarek Zaki,nan,BR-120,"$8,500",2023-06-01
+EMP-1193,Ali Zakaria,nan,BR-113,"$8,500",N/A
+EMP-1194,Mohamed El-Sayed,loan officer,BR-101,nan,2023-06-01
+EMP-1195,Kareem Adel,Branch Manager,BR-121,"$12,000",2019-Jan-10
+EMP-1196,Mona Khaled,loan officer,BR-110,-5000,2022/03/23
+EMP-1197,Huda Ali,Risk Specialist,BR-100,"$12,000",2022/03/23
+EMP-1198,Mahmoud Adel,Credit Analyst,BR-118,"EGP 25,000",2022/03/23
+EMP-1199,Ali Ibrahim,Credit Analyst,BR-120,nan,2019-Jan-10
+EMP-1200,Youssef  Ali,Branch Manager,BR-103,"$12,000",2019-Jan-10
+EMP-1201,Omar Khaled,nan,BR-118,35000,2023-06-01
+EMP-1202,Ahmed Zaki,loan officer,BR-120,"$8,500",16/05/2021
+EMP-1203,Mohamed Adel,Credit Analyst,BR-110,"EGP 25,000",2023-06-01
+EMP-1204,Fatma Ibrahim,Risk Specialist,BR-107,nan,N/A
+EMP-1205,Mariam Hassan,Senior Credit Risk Analyst,BR-110,"$12,000",2020-01-15
+EMP-1206,Huda Said,Loan Officer,BR-103,-5000,2022/03/23
+EMP-1207,Eman Ahmed,Loan Officer,BR-116,35000,16/05/2021
+EMP-1208,Mahmoud Hassan,Loan Officer,BR-106,35000,2020-01-15
+EMP-1209,Mona Khaled,nan,BR-107,"$12,000",16/05/2021
+EMP-1210,Huda  Zaki,loan officer,BR-102,"$8,500",2023-06-01
+EMP-1211,Ali Zakaria,Branch Manager,BR-121,"$12,000",2019-Jan-10
+EMP-1212,Nour Adel,Credit Analyst,BR-101,"EGP 25,000",2022/03/23
+EMP-1213,Ahmed Gad,Senior Credit Risk Analyst,BR-122,"$12,000",2023-06-01
+EMP-1214,Youssef Said,Risk Specialist,BR-114,35000,2020-01-15
+EMP-1215,Ahmed Khaled,Senior Credit Risk Analyst,BR-123,nan,2020-01-15
+EMP-1216,Fatma Ali,Risk Specialist,BR-121,"$12,000",2020-01-15
+EMP-1217,Nour Ali,nan,BR-121,"$8,500",2020-01-15
+EMP-1218,Mariam Gad,loan officer,BR-104,nan,2020-01-15
+EMP-1219,Youssef Gad,Loan Officer,BR-123,-5000,16/05/2021
+EMP-1220,Kareem  Gad,loan officer,BR-100,n/a,2023-06-01
+EMP-1221,Sara Mahmoud,nan,BR-103,"$12,000",2022/03/23
+EMP-1222,Mohamed Khaled,Branch Manager,BR-114,"$8,500",2019-Jan-10
+EMP-1223,Ahmed Said,Branch Manager,BR-119,nan,2019-Jan-10
+EMP-1224,Omar Ahmed,nan,BR-118,"$8,500",2023-06-01
+EMP-1225,Ahmed Ahmed,Risk Specialist,BR-102,-5000,2023-06-01
+EMP-1226,Huda Khaled,Credit Analyst,BR-119,35000,2019-Jan-10
+EMP-1227,Ahmed Ibrahim,Credit Analyst,BR-110,"$8,500",2019-Jan-10
+EMP-1228,Mahmoud Mahmoud,Risk Specialist,BR-116,nan,16/05/2021
+EMP-1229,Ahmed Ali,Branch Manager,BR-112,"$8,500",N/A
+EMP-1230,Sara  Gad,Branch Manager,BR-110,"$8,500",2022/03/23
+EMP-1231,Sara Gad,Branch Manager,BR-101,"$8,500",2020-01-15
+EMP-1232,Mariam Khaled,loan officer,BR-108,"EGP 25,000",N/A
+EMP-1233,Mona Ibrahim,Branch Manager,BR-101,"EGP 25,000",2023-06-01
+EMP-1234,Kareem Ahmed,Senior Credit Risk Analyst,BR-120,35000,2019-Jan-10
+EMP-1235,Omar Ahmed,Loan Officer,BR-108,"$12,000",N/A
+EMP-1236,Ahmed Zaki,Branch Manager,BR-108,"$8,500",2022/03/23
+EMP-1237,Ahmed Khaled,Risk Specialist,BR-107,-5000,2023-06-01
+EMP-1238,Mohamed Mahmoud,Loan Officer,BR-116,"$12,000",2020-01-15
+EMP-1239,Youssef Mohamed,loan officer,BR-100,-5000,2020-01-15
+EMP-1240,Sara  Mahmoud,Risk Specialist,BR-124,"$12,000",2022/03/23
+EMP-1241,Omar Ali,Loan Officer,BR-110,35000,2022/03/23
+EMP-1242,Mariam Ahmed,Risk Specialist,BR-107,"$8,500",2019-Jan-10
+EMP-1243,Fatma Ahmed,loan officer,BR-109,"$8,500",2020-01-15
+EMP-1244,Mona Hassan,Senior Credit Risk Analyst,BR-124,n/a,2023-06-01
+EMP-1245,Kareem Ahmed,loan officer,BR-106,-5000,N/A
+EMP-1246,Nour Ali,loan officer,BR-102,"$12,000",2023-06-01
+EMP-1247,Kareem El-Sayed,Risk Specialist,BR-102,"$12,000",16/05/2021
+EMP-1248,Mahmoud Khaled,nan,BR-117,"EGP 25,000",16/05/2021
+EMP-1249,Huda Adel,Credit Analyst,BR-104,n/a,2022/03/23
+EMP-1250,Mahmoud  Mahmoud,Branch Manager,BR-111,nan,2019-Jan-10
+EMP-1251,Ahmed El-Sayed,Branch Manager,BR-111,nan,16/05/2021
+EMP-1252,Eman Ibrahim,Senior Credit Risk Analyst,BR-118,"EGP 25,000",2020-01-15
+EMP-1253,Mona Mohamed,Senior Credit Risk Analyst,BR-105,"EGP 25,000",2023-06-01
+EMP-1254,Huda Ali,Branch Manager,BR-101,"EGP 25,000",2023-06-01
+EMP-1255,Omar Said,Credit Analyst,BR-111,-5000,2022/03/23
+EMP-1256,Nour Mustafa,Branch Manager,BR-118,-5000,N/A
+EMP-1257,Sara Mahmoud,nan,BR-104,35000,2022/03/23
+EMP-1258,Mona El-Sayed,Credit Analyst,BR-111,35000,N/A
+EMP-1259,Mona Said,Senior Credit Risk Analyst,BR-116,"EGP 25,000",2022/03/23
+EMP-1260,Mahmoud  Mohamed,Loan Officer,BR-116,n/a,2022/03/23
+EMP-1261,Eman Hassan,Risk Specialist,BR-109,"$12,000",2022/03/23
+EMP-1262,Ahmed Said,nan,BR-124,-5000,N/A
+EMP-1263,Ali Ali,nan,BR-122,n/a,N/A
+EMP-1264,Mariam Ali,Senior Credit Risk Analyst,BR-116,"$8,500",2022/03/23
+EMP-1265,Mahmoud Adel,Senior Credit Risk Analyst,BR-114,-5000,16/05/2021
+EMP-1266,Mona Hassan,loan officer,BR-111,-5000,2019-Jan-10
+EMP-1267,Tarek Mustafa,nan,BR-115,35000,2019-Jan-10
+EMP-1268,Mohamed Khaled,loan officer,BR-123,"$12,000",2019-Jan-10
+EMP-1269,Nour Said,loan officer,BR-118,"$12,000",N/A
+EMP-1270,Mariam  Hassan,Risk Specialist,BR-107,nan,N/A
+EMP-1271,Mahmoud Ali,loan officer,BR-120,nan,16/05/2021
+EMP-1272,Nour Ali,Credit Analyst,BR-116,nan,2019-Jan-10
+EMP-1273,Mohamed El-Sayed,Branch Manager,BR-122,nan,2019-Jan-10
+EMP-1274,Fatma Ahmed,Loan Officer,BR-104,"$8,500",2022/03/23
+EMP-1275,Mohamed Mustafa,Senior Credit Risk Analyst,BR-121,"$8,500",N/A
+EMP-1276,Eman Said,Credit Analyst,BR-115,-5000,2019-Jan-10
+EMP-1277,Mohamed Adel,Loan Officer,BR-105,"EGP 25,000",2023-06-01
+EMP-1278,Nour Adel,nan,BR-107,35000,16/05/2021
+EMP-1279,Kareem Said,nan,BR-124,35000,2023-06-01
+EMP-1280,Nour  Ali,nan,BR-117,nan,2023-06-01
+EMP-1281,Ali Gad,Credit Analyst,BR-124,-5000,16/05/2021
+EMP-1282,Ahmed Mohamed,Credit Analyst,BR-111,n/a,2023-06-01
+EMP-1283,Huda Adel,Senior Credit Risk Analyst,BR-114,"EGP 25,000",2019-Jan-10
+EMP-1284,Kareem Hassan,Branch Manager,BR-108,-5000,N/A
+EMP-1285,Sara Mohamed,loan officer,BR-112,"EGP 25,000",16/05/2021
+EMP-1286,Huda Hassan,nan,BR-114,"EGP 25,000",2022/03/23
+EMP-1287,Ahmed Ibrahim,Risk Specialist,BR-109,"EGP 25,000",2023-06-01
+EMP-1288,Mahmoud Ali,Branch Manager,BR-115,-5000,16/05/2021
+EMP-1289,Mariam Ahmed,Risk Specialist,BR-106,nan,2020-01-15
+EMP-1290,Ali  El-Sayed,Senior Credit Risk Analyst,BR-116,35000,2020-01-15
+EMP-1291,Ali Adel,Senior Credit Risk Analyst,BR-122,35000,N/A
+EMP-1292,Sara Ahmed,Senior Credit Risk Analyst,BR-120,nan,2019-Jan-10
+EMP-1293,Kareem Ahmed,Loan Officer,BR-121,"EGP 25,000",N/A
+EMP-1294,Eman Ahmed,Risk Specialist,BR-106,n/a,N/A
+EMP-1295,Youssef Gad,Branch Manager,BR-113,"$12,000",N/A
+EMP-1296,Fatma Mohamed,Branch Manager,BR-114,-5000,N/A
+EMP-1297,Mohamed Hassan,Credit Analyst,BR-120,"$12,000",2022/03/23
+EMP-1298,Kareem Zakaria,Credit Analyst,BR-106,nan,2022/03/23
+EMP-1299,Mariam Ibrahim,nan,BR-108,n/a,16/05/2021
+EMP-1300,Fatma  Mahmoud,Credit Analyst,BR-118,-5000,2020-01-15
+EMP-1301,Ali Ahmed,Senior Credit Risk Analyst,BR-115,nan,N/A
+EMP-1302,Nour Khaled,Branch Manager,BR-107,"EGP 25,000",16/05/2021
+EMP-1303,Mariam Mohamed,Risk Specialist,BR-117,35000,2020-01-15
+EMP-1304,Ahmed Adel,Senior Credit Risk Analyst,BR-122,"$12,000",2023-06-01
+EMP-1305,Sara Mustafa,Loan Officer,BR-117,"$8,500",2019-Jan-10
+EMP-1306,Ahmed Adel,Credit Analyst,BR-119,"$8,500",2022/03/23
+EMP-1307,Youssef El-Sayed,Senior Credit Risk Analyst,BR-106,n/a,2023-06-01
+EMP-1308,Mariam Mahmoud,Senior Credit Risk Analyst,BR-102,"EGP 25,000",2020-01-15
+EMP-1309,Omar Zakaria,Loan Officer,BR-117,"$12,000",2023-06-01
+EMP-1310,Omar  Khaled,loan officer,BR-109,"EGP 25,000",2019-Jan-10
+EMP-1311,Mahmoud Adel,Branch Manager,BR-106,"$12,000",2020-01-15
+EMP-1312,Kareem Zakaria,Risk Specialist,BR-116,n/a,2023-06-01
+EMP-1313,Ali Mahmoud,nan,BR-113,n/a,2022/03/23
+EMP-1314,Ali Ahmed,loan officer,BR-123,"$8,500",2022/03/23
+EMP-1315,Mohamed Khaled,Credit Analyst,BR-102,"EGP 25,000",16/05/2021
+EMP-1316,Mohamed Zakaria,Senior Credit Risk Analyst,BR-111,-5000,2023-06-01
+EMP-1317,Mohamed El-Sayed,Loan Officer,BR-112,"$8,500",N/A
+EMP-1318,Nour Hassan,Loan Officer,BR-101,"EGP 25,000",2023-06-01
+EMP-1319,Huda Ali,Branch Manager,BR-102,"$8,500",2020-01-15
+EMP-1320,Mona  Hassan,loan officer,BR-104,-5000,2020-01-15
+EMP-1321,Huda Mahmoud,nan,BR-110,35000,2023-06-01
+EMP-1322,Ahmed Mohamed,Branch Manager,BR-107,35000,2019-Jan-10
+EMP-1323,Huda Ali,Senior Credit Risk Analyst,BR-122,35000,2022/03/23
+EMP-1324,Nour Ibrahim,Branch Manager,BR-122,35000,2020-01-15
+EMP-1325,Mahmoud El-Sayed,Risk Specialist,BR-111,nan,2022/03/23
+EMP-1326,Ahmed Ibrahim,Loan Officer,BR-106,"$12,000",2020-01-15
+EMP-1327,Huda Gad,Loan Officer,BR-114,nan,16/05/2021
+EMP-1328,Nour Khaled,Credit Analyst,BR-123,nan,N/A
+EMP-1329,Mona Said,Credit Analyst,BR-116,nan,2020-01-15
+EMP-1330,Huda  Ali,nan,BR-103,35000,2022/03/23
+EMP-1331,Nour Ibrahim,Senior Credit Risk Analyst,BR-121,-5000,16/05/2021
+EMP-1332,Youssef Adel,Risk Specialist,BR-124,n/a,2020-01-15
+EMP-1333,Mohamed Ibrahim,loan officer,BR-112,n/a,2019-Jan-10
+EMP-1334,Youssef Zakaria,Branch Manager,BR-117,"$12,000",N/A
+EMP-1335,Ali Hassan,nan,BR-100,35000,2020-01-15
+EMP-1336,Mohamed Zakaria,Senior Credit Risk Analyst,BR-115,35000,16/05/2021
+EMP-1337,Ali Gad,Credit Analyst,BR-112,35000,2019-Jan-10
+EMP-1338,Tarek Ali,Branch Manager,BR-109,"$8,500",2023-06-01
+EMP-1339,Sara Ali,Credit Analyst,BR-111,"EGP 25,000",16/05/2021
+EMP-1340,Youssef  Gad,Branch Manager,BR-101,"$8,500",16/05/2021
+EMP-1341,Sara Mahmoud,loan officer,BR-122,"EGP 25,000",2019-Jan-10
+EMP-1342,Sara Zakaria,Senior Credit Risk Analyst,BR-102,35000,16/05/2021
+EMP-1343,Mona Zaki,Branch Manager,BR-109,35000,2019-Jan-10
+EMP-1344,Mohamed Adel,Risk Specialist,BR-101,"$8,500",2020-01-15
+EMP-1345,Tarek Mustafa,nan,BR-122,"$8,500",2019-Jan-10
+EMP-1346,Ali Hassan,Loan Officer,BR-112,"EGP 25,000",2019-Jan-10
+EMP-1347,Nour Ali,Risk Specialist,BR-112,n/a,N/A
+EMP-1348,Ahmed Mahmoud,Risk Specialist,BR-117,"EGP 25,000",2019-Jan-10
+EMP-1349,Nour Said,nan,BR-102,"$8,500",2019-Jan-10
