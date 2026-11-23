@@ -1,32 +1,30 @@
+from datetime import datetime, timedelta
+import os
 from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
-from datetime import datetime, timedelta     
-import pandas as pd 
-import os
 import numpy as np
-import datetime as dt
+import pandas as pd
+
 
 def extract_transform():
-    fact = pd.read_csv('/usr/local/airflow/include/fact_loan_payments_dirty.csv')
-    fact_df = pd.DataFrame(fact)
-# payment_id
+    fact = pd.read_csv("/usr/local/airflow/include/fact_loan_payments_dirty.csv")
+    fact_df = fact.drop_duplicates(subset=["payment_id"], keep="first").copy()
 
-    fact_df = fact_df.drop_duplicates(subset=['payment_id'], keep='first')
-    print('data was uploded')  
-
-# loan_status
+    # 1. تنظيف loan_status وملء القيم الناقصة حسب loan_type ثم العام
     def clean_loan_status(column):
-        return column.str.strip().str.lower()
+        return column.astype("string").str.strip().str.lower()
 
-    fact_df['loan_status'] = clean_loan_status(fact_df['loan_status'])
+    fact_df["loan_status"] = clean_loan_status(fact_df["loan_status"])
 
-    loan_assitant = pd.DataFrame(pd.read_csv('/usr/local/airflow/include/fact_loan_applications_dirty.csv'))
-    merged_df = (pd.merge(fact_df, loan_assitant[['loan_id', 'loan_type']], 
-                      on='loan_id', how='left', 
-                      suffixes=('', '_assistant'
-                                )))
-
-    merged_df['loan_type'] = clean_loan_status(merged_df['loan_type'])
+    loan_assistant = pd.read_csv("/usr/local/airflow/include/fact_loan_applications_dirty.csv")
+    merged_df = pd.merge(
+        fact_df,
+        loan_assistant[["loan_id", "loan_type"]],
+        on="loan_id",
+        how="left",
+        suffixes=("", "_assistant"),
+    )
+    merged_df["loan_type"] = clean_loan_status(merged_df["loan_type"])
 
     mode_by_type = merged_df.groupby("loan_type")["loan_status"].agg(
         lambda s: s.dropna().mode().iloc[0] if not s.dropna().empty else None
@@ -39,96 +37,111 @@ def extract_transform():
     fact_df["loan_status"] = fact_df["loan_status"].fillna(
         loan_type_for_fact.map(mode_by_type)
     )
-
     fact_df["loan_status"] = fact_df["loan_status"].fillna(
         fact_df["loan_status"].mode()[0]
     )
+    fact_df["loan_status"] = clean_loan_status(fact_df["loan_status"])
 
-    fact_df['loan_status'] = clean_loan_status(fact_df['loan_status']) 
+    # 2. معالجة القيم الشاذة والناقصة في remaining_balance بـ IQR
+    fact_df["remaining_balance"] = pd.to_numeric(fact_df["remaining_balance"], errors="coerce")
+    q1 = fact_df["remaining_balance"].quantile(0.25)
+    q3 = fact_df["remaining_balance"].quantile(0.75)
+    iqr = q3 - q1
 
+    lower_bound = q1 - 1.5 * iqr
+    upper_bound = q3 + 1.5 * iqr
 
-
-    # remainig_balance
-
-
-    Q1 = fact_df['remaining_balance'].quantile(0.25)
-    Q3 = fact_df['remaining_balance'].quantile(0.75)
-    IQR = Q3 - Q1
-
-    lower_bound = Q1 - 1.5 * IQR
-    upper_bound = Q3 + 1.5 * IQR
-
-
-    fact_df.loc[fact_df['remaining_balance'] < lower_bound, 'remaining_balance'] = lower_bound
-    fact_df.loc[fact_df['remaining_balance'] > upper_bound, 'remaining_balance'] = upper_bound
-
-    fact_df['remaining_balance'] = fact_df['remaining_balance'].fillna(
-        fact_df['remaining_balance'].mean()
+    fact_df.loc[fact_df["remaining_balance"] < lower_bound, "remaining_balance"] = lower_bound
+    fact_df.loc[fact_df["remaining_balance"] > upper_bound, "remaining_balance"] = upper_bound
+    fact_df["remaining_balance"] = fact_df["remaining_balance"].fillna(
+        fact_df["remaining_balance"].mean()
     )
 
-    fact_df['remaining_balance'].astype('int')
+    # 3. حذف due_date القديمة وتوليد تواريخ يومية مستمرة لسنة كاملة (2026)
+    fact_df = fact_df.drop(columns=["due_date"], errors="ignore")
+    rng = np.random.default_rng(42)
+    daily_dates = pd.date_range(start="2026-01-01", end="2026-12-31", freq="D")
 
-    # due_date
+    month_weights = rng.uniform(0.75, 1.35, size=12)
+    day_weights = np.array([
+        month_weights[d.month - 1] * rng.uniform(0.8, 1.25)
+        for d in daily_dates
+    ])
+    day_probs = day_weights / day_weights.sum()
 
-    parsed_due_date = pd.to_datetime(
-        fact_df["due_date"], format="mixed", errors="coerce"
+    dates_dt = pd.Series(
+        rng.choice(daily_dates, size=len(fact_df), p=day_probs),
+        index=fact_df.index,
     )
 
-    fact_df["due_date"] = parsed_due_date.dt.strftime("%Y-%m-%d")
-    
-    output_path2 = '/usr/local/airflow/include/cleaned_fact_loan_pay.csv'
+    # 4. إضافة تباين شهري ويومي على remaining_balance حتى لا يتكرر نفس المجموع الشهري
+    pay_month_multiplier = {
+        1: 0.91, 2: 1.14, 3: 0.88, 4: 1.09, 5: 1.21, 6: 0.95,
+        7: 0.86, 8: 1.17, 9: 1.03, 10: 0.93, 11: 1.19, 12: 0.97,
+    }
+    p_factor = dates_dt.dt.month.map(pay_month_multiplier)
+    p_jitter = rng.uniform(0.95, 1.05, size=len(fact_df))
+    fact_df["remaining_balance"] = (
+        fact_df["remaining_balance"] * p_factor * p_jitter
+    ).round().astype(int)
+
+    fact_df["due_date"] = dates_dt.dt.strftime("%Y-%m-%d")
+
+    # 5. أعمدة Boolean إضافية مفيدة للريبورت والداشبورد
+    fact_df["is_defaulted_or_late"] = fact_df["loan_status"].isin(["defaulted", "late"])
+    fact_df["has_remaining_balance"] = fact_df["remaining_balance"] > 0
+
+    output_path2 = "/usr/local/airflow/include/cleaned_fact_loan_pay.csv"
     fact_df.to_csv(output_path2, index=False)
-    
+
     print(f"Data cleaned and saved to {output_path2}")
     return output_path2
 
 
 def load(**context):
-    output_path3 = context['ti'].xcom_pull(task_ids='transform_task1')
+    output_path3 = context["ti"].xcom_pull(task_ids="transform_task1")
     print(f"Loading data from {output_path3} to the next stage.")
-    dim_customers = pd.read_csv(output_path3)
-    
-    project_id = "concise-perigee-513022-d7"      
-    dataset_id = "nourdata"    
-    table_name = "cleaned_fact_loan_pay"  
+    df_clean = pd.read_csv(output_path3)
+
+    project_id = "concise-perigee-513022-d7"
+    dataset_id = "nourdata"
+    table_name = "cleaned_fact_loan_pay"
     table_full_id = f"{dataset_id}.{table_name}"
-    
-    # key path
+
     key_path = "/usr/local/airflow/secrets/service_account.key.json"
     os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = key_path
-    
-    print(f"Uploading {len(dim_customers)} rows to BigQuery table: {table_full_id} ...")
-    
-    # load to BigQuery
-    dim_customers.to_gbq(
+
+    print(f"Uploading {len(df_clean)} rows to BigQuery table: {table_full_id} ...")
+
+    df_clean.to_gbq(
         destination_table=table_full_id,
         project_id=project_id,
-        if_exists='replace',
+        if_exists="replace",
     )
 
 
 default_args = {
-    'owner': 'nour',
-    'retry_delay': timedelta(minutes=5),
-    'retries': 3
+    "owner": "nour",
+    "retry_delay": timedelta(minutes=5),
+    "retries": 3,
 }
 
 with DAG(
-    dag_id='loan_pay_dag',
+    dag_id="loan_pay_dag",
     start_date=datetime(2026, 11, 14, 14, 0, 0),
-    schedule='*/2 * * * *',  
+    schedule="*/2 * * * *",
     catchup=False,
-    default_args=default_args
+    default_args=default_args,
 ) as dag:
-    
+
     transform_operator = PythonOperator(
-        task_id='transform_task1',
-        python_callable=extract_transform
+        task_id="transform_task1",
+        python_callable=extract_transform,
     )
 
     load_operator = PythonOperator(
-        task_id='load_task1',
-        python_callable=load
+        task_id="load_task1",
+        python_callable=load,
     )
 
     transform_operator >> load_operator
