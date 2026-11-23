@@ -10,7 +10,7 @@ def extract_transform():
     fact = pd.read_csv("/usr/local/airflow/include/fact_loan_payments_dirty.csv")
     fact_df = fact.drop_duplicates(subset=["payment_id"], keep="first").copy()
 
-    # 1. تنظيف loan_status وملء القيم الناقصة حسب loan_type ثم العام
+    # 1. Clean loan_status and impute missing values by loan_type mode, then global mode
     def clean_loan_status(column):
         return column.astype("string").str.strip().str.lower()
 
@@ -42,7 +42,7 @@ def extract_transform():
     )
     fact_df["loan_status"] = clean_loan_status(fact_df["loan_status"])
 
-    # 2. معالجة القيم الشاذة والناقصة في remaining_balance بـ IQR
+    # 2. Cap outliers with IQR and fill remaining nulls with mean
     fact_df["remaining_balance"] = pd.to_numeric(fact_df["remaining_balance"], errors="coerce")
     q1 = fact_df["remaining_balance"].quantile(0.25)
     q3 = fact_df["remaining_balance"].quantile(0.75)
@@ -57,7 +57,7 @@ def extract_transform():
         fact_df["remaining_balance"].mean()
     )
 
-    # 3. حذف due_date القديمة وتوليد تواريخ يومية مستمرة لسنة كاملة (2026)
+    # 3. Drop legacy due_date and generate continuous daily dates across 2026
     fact_df = fact_df.drop(columns=["due_date"], errors="ignore")
     rng = np.random.default_rng(42)
     daily_dates = pd.date_range(start="2026-01-01", end="2026-12-31", freq="D")
@@ -74,7 +74,7 @@ def extract_transform():
         index=fact_df.index,
     )
 
-    # 4. إضافة تباين شهري ويومي على remaining_balance حتى لا يتكرر نفس المجموع الشهري
+    # 4. Apply monthly/daily variation and clip negative remaining_balance at 0
     pay_month_multiplier = {
         1: 0.91, 2: 1.14, 3: 0.88, 4: 1.09, 5: 1.21, 6: 0.95,
         7: 0.86, 8: 1.17, 9: 1.03, 10: 0.93, 11: 1.19, 12: 0.97,
@@ -82,12 +82,15 @@ def extract_transform():
     p_factor = dates_dt.dt.month.map(pay_month_multiplier)
     p_jitter = rng.uniform(0.95, 1.05, size=len(fact_df))
     fact_df["remaining_balance"] = (
-        fact_df["remaining_balance"] * p_factor * p_jitter
-    ).round().astype(int)
+        (fact_df["remaining_balance"] * p_factor * p_jitter)
+        .clip(lower=0)
+        .round()
+        .astype(int)
+    )
 
     fact_df["due_date"] = dates_dt.dt.strftime("%Y-%m-%d")
 
-    # 5. أعمدة Boolean إضافية مفيدة للريبورت والداشبورد
+    # 5. Add boolean reporting flags for dashboard filtering and KPIs
     fact_df["is_defaulted_or_late"] = fact_df["loan_status"].isin(["defaulted", "late"])
     fact_df["has_remaining_balance"] = fact_df["remaining_balance"] > 0
 
@@ -108,6 +111,7 @@ def load(**context):
     table_name = "cleaned_fact_loan_pay"
     table_full_id = f"{dataset_id}.{table_name}"
 
+    # Configure Google Cloud credentials for BigQuery upload
     key_path = "/usr/local/airflow/secrets/service_account.key.json"
     os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = key_path
 

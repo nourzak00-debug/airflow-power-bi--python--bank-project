@@ -17,7 +17,7 @@ def transform(**context):
     def clean_lower_strip(column):
         return column.astype("string").str.strip().str.lower()
 
-    # 1. تنظيف approval_status و loan_type
+    # approval_status , loan_type
     fact_df["approval_status"] = clean_lower_strip(fact_df["approval_status"])
     fact_df["approval_status"] = fact_df["approval_status"].fillna(
         fact_df["approval_status"].mode()[0]
@@ -28,13 +28,12 @@ def transform(**context):
         fact_df["loan_type"].mode()[0]
     )
 
-    # 2. تنظيف loan_amount
+    # loan_amount
     fact_df["loan_amount"] = pd.to_numeric(fact_df["loan_amount"], errors="coerce")
     mode_loan_amount = fact_df.loc[fact_df["loan_amount"] > 0, "loan_amount"].mode()[0]
     fact_df.loc[fact_df["loan_amount"] <= 0, "loan_amount"] = mode_loan_amount
     fact_df["loan_amount"] = fact_df["loan_amount"].fillna(mode_loan_amount)
-
-    # 3. حذف عمود التاريخ القديم وتوليد تواريخ يومية مستمرة لسنة كاملة (2026)
+    # date
     fact_df = fact_df.drop(columns=["application_date"], errors="ignore")
     rng = np.random.default_rng(42)
     daily_dates = pd.date_range(start="2026-01-01", end="2026-12-31", freq="D")
@@ -48,7 +47,7 @@ def transform(**context):
 
     dates_dt = pd.Series(rng.choice(daily_dates, size=len(fact_df), p=day_probs), index=fact_df.index)
 
-    # 4. إضافة تباين شهري ويومي على loan_amount حتى لا يتكرر نفس المجموع الشهري
+    
     month_multiplier = {
         1: 1.18, 2: 0.92, 3: 1.12, 4: 0.96, 5: 0.85, 6: 1.08,
         7: 1.24, 8: 0.89, 9: 1.04, 10: 1.15, 11: 0.94, 12: 1.28
@@ -57,10 +56,10 @@ def transform(**context):
     d_jitter = rng.uniform(0.95, 1.05, size=len(fact_df))
     fact_df["loan_amount"] = (fact_df["loan_amount"] * m_factor * d_jitter).round(2)
 
-    # حفظ التاريخ بصيغة YYYY-MM-DD
+    
     fact_df["application_date"] = dates_dt.dt.strftime("%Y-%m-%d")
 
-    # 5. أعمدة إضافية مفيدة للريبورت والداشبورد
+    
     fact_df["is_approved"] = fact_df["approval_status"] == "approved"
 
     fact_df["loan_size_tier"] = np.select(
@@ -130,4 +129,3 @@ with DAG(
     )
 
     transform_operator >> load_operator
-    
